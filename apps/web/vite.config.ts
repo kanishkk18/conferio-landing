@@ -11,4 +11,13 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    proxy: {
+      '/frames': {
+        target: 'https://unvrs-labs-2.piyushsingh123443.workers.dev',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/frames/, '/new-frames-webp'),
+      },
+    },
+  },
 })
